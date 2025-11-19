@@ -1,0 +1,35 @@
+PowerShell_1
+cd C:\projects\order-service
+docker-compose down -v
+docker-compose up -d
+
+docker-compose ps
+
+docker logs order_postgres --tail 10
+
+docker logs order_nats --tail 10
+
+docker exec -it order_postgres psql -U orders_user -d orders_db
+
+\dt
+
+SELECT COUNT(*) FROM orders;
+
+\q
+
+go run cmd\service\main.go
+
+PowerShell_2
+cd C:\projects\order-service
+go run cmd\publisher\main.go -count=5
+
+http://localhost:8080
+
+PowerShell_1
+Ctrl+C
+
+go run cmd\service\main.go
+
+http://localhost:8080/health
+
+http://localhost:8080/api/orders/
